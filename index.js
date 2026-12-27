@@ -11,6 +11,18 @@ function supprimerTache(id) {
   }
 }
 
+function renommerTache(id, titre) {
+  const tache = taches.find(tache => tache.id === id);
+  if (!tache) {
+    throw new Error("Aucune tâche ne correspond à cet identifiant.");
+  }
+  if (typeof titre !== "string" || titre.trim() === "") {
+    throw new TypeError("Le titre doit être une chaîne non vide.");
+  }
+
+  tache.titre = titre;
+}
+
 function afficherTaches() {
   const restantes = taches.filter(tache => !tache.terminee).length;
   const terminees = taches.length - restantes;
@@ -34,7 +46,7 @@ function afficherTaches() {
   console.log(`Tâches restantes : ${restantes}`);
 }
 
-module.exports = { taches, supprimerTache };
+module.exports = { taches, supprimerTache, renommerTache };
 
 if (require.main === module) {
   afficherTaches();

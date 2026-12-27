@@ -27,3 +27,12 @@ For counting changes, temporarily try an empty array and an all-completed list. 
 ## Commits and Pull Requests
 
 Git history is unavailable in this checkout. Use a short imperative subject such as `Fix remaining task count`. In the pull request, describe the behavior change, link any related issue, and list the checks you ran. Include before-and-after terminal output for visible changes.
+
+## Automatic reviews
+
+The main agent must delegate these reviews without waiting for a user request.
+
+- After any change to user input handling, secrets management, or dependencies, launch `security-auditor` in read-only mode. Never include secret values in the review context.
+- Whenever a JSX, TSX, or HTML UI component changes, always launch `accessibility-checker` in the background. Include the relevant source excerpts and line numbers so it can review them without shell access. Continue independent work while it runs.
+
+Collect applicable findings before the final response. Review agents must not delegate further.
