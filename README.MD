@@ -9,3 +9,4 @@ npm start
 ```
 
 La liste est recréée en mémoire à chaque lancement. Pour la personnaliser, modifie le tableau `taches` dans `index.js`.
+Donne à chaque tâche un identifiant entier `id` unique. Pour retirer une tâche avant l’affichage, appelle `supprimerTache(2)` dans le bloc `if (require.main === module)`, en remplaçant `2` par son identifiant.
