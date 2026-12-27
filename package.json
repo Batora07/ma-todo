@@ -4,5 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node index.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
   }
 }

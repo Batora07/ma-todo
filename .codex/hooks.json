@@ -1,0 +1,60 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/osascript -e 'display notification \"Codex attend ton feu vert\" with title \"Codex\"' >/dev/null"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Le juge vérifie...",
+            "command": "node .codex/juge.cjs"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Write|Edit|mcp__filesystem__write_file|mcp__filesystem__edit_file)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .codex/check-env.cjs"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit )",
+            "statusMessage": "Inspection pré-commit...",
+            "command": "m=$(git grep --no-index --exclude-standard -nIE 'TODO|FIXME' -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.sql' ':!.claude' ':!.codex' ':!mon-arsenal'); [ -z \"$m\" ] || { echo \"/!\\ Commit refusé, marqueur restant : $m\" >&2; exit 2; }"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .codex/format.cjs",
+            "statusMessage": "Prettier reformate..."
+          }
+        ]
+      }
+    ]
+  }
+}

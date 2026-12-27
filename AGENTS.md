@@ -1,3 +1,10 @@
+## Formatting
+
+Use `apply_patch` for file creation and edits so the Prettier hook runs.
+If the hook is inactive or a shell command writes files, run
+`node .codex/format.cjs <changed files>` from the project root immediately
+afterward. Pass only files changed by your operation. Verify formatting.
+
 # Repository Guidelines
 
 ## Project Structure

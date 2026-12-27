@@ -5,14 +5,14 @@ const taches = [
 ];
 
 function supprimerTache(id) {
-  const index = taches.findIndex(tache => tache.id === id);
+  const index = taches.findIndex((tache) => tache.id === id);
   if (index !== -1) {
     taches.splice(index, 1);
   }
 }
 
 function renommerTache(id, titre) {
-  const tache = taches.find(tache => tache.id === id);
+  const tache = taches.find((tache) => tache.id === id);
   if (!tache) {
     throw new Error("Aucune tâche ne correspond à cet identifiant.");
   }
@@ -23,8 +23,17 @@ function renommerTache(id, titre) {
   tache.titre = titre;
 }
 
+function marquerFaite(id) {
+  const tache = taches.find((tache) => tache.id === id);
+  if (!tache) {
+    throw new Error("Aucune tâche ne correspond à cet identifiant.");
+  }
+
+  tache.terminee = true;
+}
+
 function afficherTaches() {
-  const restantes = taches.filter(tache => !tache.terminee).length;
+  const restantes = taches.filter((tache) => !tache.terminee).length;
   const terminees = taches.length - restantes;
 
   console.log("\nMes tâches");
@@ -38,15 +47,17 @@ function afficherTaches() {
       console.log(`  [${tache.terminee ? "x" : " "}] ${tache.titre}`);
     }
 
-    const progression = Math.round(10 * terminees / taches.length);
+    const progression = Math.round((10 * terminees) / taches.length);
     const barre = "█".repeat(progression) + "░".repeat(10 - progression);
-    console.log(`\n${barre}  ${terminees}/${taches.length} terminée${terminees > 1 ? "s" : ""}`);
+    console.log(
+      `\n${barre}  ${terminees}/${taches.length} terminée${terminees > 1 ? "s" : ""}`,
+    );
   }
 
   console.log(`Tâches restantes : ${restantes}`);
 }
 
-module.exports = { taches, supprimerTache, renommerTache };
+module.exports = { taches, supprimerTache, renommerTache, marquerFaite };
 
 if (require.main === module) {
   afficherTaches();

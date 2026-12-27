@@ -8,6 +8,7 @@ extends = ":workspace"
 # Protection des fichiers sensibles
 [permissions.projet.filesystem.":workspace_roots"]
 "**/.env" = "deny"
+"**/*.env" = "deny"
 "**/.env.*" = "deny"
 "secrets" = "deny"
 
