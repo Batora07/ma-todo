@@ -11,9 +11,7 @@ function supprimerTache(id) {
   }
 }
 
-module.exports = { taches, supprimerTache };
-
-if (require.main === module) {
+function afficherTaches() {
   const restantes = taches.filter(tache => !tache.terminee).length;
   const terminees = taches.length - restantes;
 
@@ -34,4 +32,10 @@ if (require.main === module) {
   }
 
   console.log(`Tâches restantes : ${restantes}`);
+}
+
+module.exports = { taches, supprimerTache };
+
+if (require.main === module) {
+  afficherTaches();
 }
