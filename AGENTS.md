@@ -1,0 +1,29 @@
+# Repository Guidelines
+
+## Project Structure
+
+`index.js` contains the entire Node.js command-line app. It defines the `taches` array, prints each task, and counts unfinished tasks. Each task has a string `titre` and a boolean `terminee`. The app recreates the list in memory on every run.
+
+`package.json` defines the start script. Keep the French instructions in `README.md` current when changing how users run the app or customize the list. There are no separate source, test, or asset directories.
+
+## Local Development
+
+Run commands from the project root with Node.js and npm installed. The app has no external dependencies or build step.
+
+- `npm start` runs the app through the package script.
+- `node index.js` prints only the app output, which is useful for comparing runs.
+- `node --check index.js` checks JavaScript syntax without running the app.
+
+## Coding Style and Naming
+
+Use two-space indentation, double-quoted strings, semicolons, and trailing commas in multiline arrays. Prefer `const` for bindings that stay fixed. Follow the existing French naming pattern, using plural `taches` for the collection and singular `tache` for each entry. Preserve accents in terminal output. No formatter or linter is configured.
+
+## Manual Testing
+
+There is no automated test suite, test script, or coverage threshold. Run `node index.js` and verify that the default list shows one `[x]`, two `[ ]` markers, and a final line of `Tâches restantes : 2`.
+
+For counting changes, temporarily try an empty array and an all-completed list. Both should report zero remaining tasks. Restore the sample data afterward.
+
+## Commits and Pull Requests
+
+Git history is unavailable in this checkout. Use a short imperative subject such as `Fix remaining task count`. In the pull request, describe the behavior change, link any related issue, and list the checks you ran. Include before-and-after terminal output for visible changes.

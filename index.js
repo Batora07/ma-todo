@@ -1,0 +1,37 @@
+const taches = [
+  { id: 1, titre: "Arroser les plantes", terminee: true },
+  { id: 2, titre: "Faire les courses", terminee: false },
+  { id: 3, titre: "Rendre les livres à la bibliothèque", terminee: false },
+];
+
+function supprimerTache(id) {
+  const index = taches.findIndex(tache => tache.id === id);
+  if (index !== -1) {
+    taches.splice(index, 1);
+  }
+}
+
+module.exports = { taches, supprimerTache };
+
+if (require.main === module) {
+  const restantes = taches.filter(tache => !tache.terminee).length;
+  const terminees = taches.length - restantes;
+
+  console.log("\nMes tâches");
+  console.log("──────────");
+
+  if (taches.length === 0) {
+    console.log("  Aucune tâche pour le moment.");
+  } else {
+    const tachesTriees = [...taches].sort((a, b) => a.terminee - b.terminee);
+    for (const tache of tachesTriees) {
+      console.log(`  [${tache.terminee ? "x" : " "}] ${tache.titre}`);
+    }
+
+    const progression = Math.round(10 * terminees / taches.length);
+    const barre = "█".repeat(progression) + "░".repeat(10 - progression);
+    console.log(`\n${barre}  ${terminees}/${taches.length} terminée${terminees > 1 ? "s" : ""}`);
+  }
+
+  console.log(`Tâches restantes : ${restantes}`);
+}
