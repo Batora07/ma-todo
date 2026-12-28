@@ -32,8 +32,12 @@ function marquerFaite(id) {
   tache.terminee = true;
 }
 
+function compterRestantes() {
+  return taches.filter((tache) => !tache.terminee).length;
+}
+
 function afficherTaches() {
-  const restantes = taches.filter((tache) => !tache.terminee).length;
+  const restantes = compterRestantes();
   const terminees = taches.length - restantes;
 
   console.log("\nMes tâches");
@@ -54,10 +58,17 @@ function afficherTaches() {
     );
   }
 
-  console.log(`Tâches restantes : ${restantes}`);
+  const pluriel = restantes > 1 ? "s" : "";
+  console.log(`${restantes} tâche${pluriel} restante${pluriel}`);
 }
 
-module.exports = { taches, supprimerTache, renommerTache, marquerFaite };
+module.exports = {
+  taches,
+  supprimerTache,
+  renommerTache,
+  marquerFaite,
+  compterRestantes,
+};
 
 if (require.main === module) {
   afficherTaches();
